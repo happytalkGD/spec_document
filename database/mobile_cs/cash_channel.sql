@@ -1,0 +1,21 @@
+CREATE TABLE `cash_channel` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `site_id` bigint unsigned NOT NULL COMMENT '사이트 번호',
+  `chat_list_id` char(30) DEFAULT NULL COMMENT '채팅방 id',
+  `customer_id` int NOT NULL COMMENT '고객 아이디',
+  `channel` char(1) NOT NULL DEFAULT '0' COMMENT '채널 1: 네이버, 2: 카카오',
+  `shr_uuid` varchar(255) DEFAULT NULL COMMENT 'REF channel.ch_id',
+  `content` varchar(50) DEFAULT NULL COMMENT '사용 내역',
+  `pay_type` char(1) DEFAULT NULL COMMENT '차감형태 0: 무료 1: 톡캐시(선불) 2: 톡캐시(후불)',
+  `cash` bigint NOT NULL DEFAULT '0' COMMENT '톡캐시 차감금액',
+  `status` char(1) DEFAULT 'W' COMMENT '주문상태(W:대기, C: 취소, S: 완료, F: 실패)',
+  `status_date` datetime DEFAULT NULL COMMENT '주문상태 변경 일시',
+  `reg_date` datetime DEFAULT NULL COMMENT '주문서 대기(W) 일시',
+  `cancel_date` datetime DEFAULT NULL COMMENT '결제 취소(C) 일시',
+  `success_date` datetime DEFAULT NULL COMMENT '결제 성공(S) 일시',
+  `fail_date` datetime DEFAULT NULL COMMENT '결제 실패(F) 일시',
+  PRIMARY KEY (`id`),
+  KEY `site_id` (`site_id`),
+  KEY `chat_list_id` (`chat_list_id`),
+  KEY `reg_date` (`reg_date`)
+) ENGINE=InnoDB AUTO_INCREMENT=59600862 DEFAULT CHARSET=utf8mb3 COMMENT='채널 과금 내역';

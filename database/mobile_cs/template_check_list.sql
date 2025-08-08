@@ -1,0 +1,22 @@
+CREATE TABLE `template_check_list` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `site_id` bigint unsigned NOT NULL COMMENT '사이트번호',
+  `manager_id` int NOT NULL COMMENT '사이트관리자번호',
+  `owner_id` int NOT NULL COMMENT '소유자번호',
+  `category_id` int NOT NULL COMMENT '카테고리 번호',
+  `org_template_id` int NOT NULL DEFAULT '0' COMMENT '신청 템플릿 id',
+  `share_template_id` int NOT NULL DEFAULT '0' COMMENT '공유 템플릿 id',
+  `status` char(1) COLLATE utf8mb4_bin NOT NULL DEFAULT '0' COMMENT '상태 0접수, 1완료, 2삭제',
+  `subject` varchar(100) COLLATE utf8mb4_bin NOT NULL COMMENT '제목',
+  `question` text COLLATE utf8mb4_bin NOT NULL COMMENT '질문',
+  `answer` text COLLATE utf8mb4_bin NOT NULL COMMENT '답변',
+  `share` varchar(1) COLLATE utf8mb4_bin NOT NULL DEFAULT '0',
+  `faq` varchar(1) COLLATE utf8mb4_bin NOT NULL DEFAULT '0',
+  `template_type` varchar(1) COLLATE utf8mb4_bin NOT NULL DEFAULT 'T' COMMENT '템플릿 타입 T: Text N: Normal',
+  `image_url` varchar(255) COLLATE utf8mb4_bin DEFAULT '' COMMENT '업로드 이미지',
+  `link_name` varchar(255) COLLATE utf8mb4_bin DEFAULT '' COMMENT '링크 이름',
+  `link_url` varchar(255) COLLATE utf8mb4_bin DEFAULT '' COMMENT '링크 주소',
+  `reg_date` datetime NOT NULL COMMENT '등록일',
+  `mod_date` datetime NOT NULL COMMENT '처리일',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6651 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin COMMENT='등록 대기 템플릿';

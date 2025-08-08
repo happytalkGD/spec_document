@@ -1,0 +1,21 @@
+CREATE TABLE `ht_admin` (
+  `ad_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `ad_uid` varchar(30) NOT NULL DEFAULT '' COMMENT '아이디',
+  `ad_password` varchar(255) NOT NULL DEFAULT '' COMMENT '비밀번호',
+  `ad_password_upd_date` datetime DEFAULT NULL COMMENT '비밀번호 최종 변경일',
+  `ad_otp` varchar(100) DEFAULT NULL COMMENT 'OTP 시크릿 키',
+  `ad_name` varchar(100) NOT NULL DEFAULT '' COMMENT '이름',
+  `ad_email` varchar(1000) NOT NULL DEFAULT '' COMMENT '이메일',
+  `ad_tel` varchar(1000) DEFAULT NULL COMMENT '전화번호',
+  `ad_reg_date` datetime DEFAULT NULL COMMENT '등록일',
+  `ad_last_reg_date` datetime DEFAULT NULL COMMENT '수정일',
+  `ad_last_login` datetime DEFAULT NULL COMMENT '마지막 로그인',
+  `ad_write_id` bigint NOT NULL COMMENT '아이디 생성 ad_id',
+  `ad_type` char(1) NOT NULL DEFAULT 'H' COMMENT 'H : 해피톡 , O : 외부',
+  `site_id` bigint DEFAULT NULL,
+  `site_name` varchar(20) DEFAULT NULL,
+  `ad_status` char(1) NOT NULL DEFAULT 'Y',
+  `ad_level` smallint NOT NULL DEFAULT '11',
+  PRIMARY KEY (`ad_id`),
+  UNIQUE KEY `ad_uid` (`ad_uid`)
+) ENGINE=InnoDB AUTO_INCREMENT=183 DEFAULT CHARSET=utf8mb3;

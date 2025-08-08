@@ -1,0 +1,20 @@
+CREATE TABLE `site_cb_plan_history` (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '정보 로그 ID',
+  `site_id` bigint NOT NULL COMMENT '사이트 ID',
+  `plan_id` int NOT NULL COMMENT '사이트별 이용 플랜 정보 ID',
+  `type` tinyint NOT NULL COMMENT '공용 개별 요금 관련 정보',
+  `price_code` char(100) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '요금 코드',
+  `per_price_use` int NOT NULL COMMENT '건당 과금 사용 여부 (0: 미사용, 1: 사용)',
+  `public_version` int NOT NULL COMMENT '공용 요금제인 경우 버전으로 구분할 수 있도록 함. 요금제 코드가 동일하므로..',
+  `start_at` datetime DEFAULT NULL COMMENT '시작 날짜',
+  `finish_at` datetime DEFAULT NULL COMMENT '플랜 사용 종료 일자',
+  `admin_id` int DEFAULT NULL COMMENT '어드민 계정 ID',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '생성 일자',
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '업데이트날짜',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `site_cb_plan_history_plan_id_uindex` (`plan_id`),
+  KEY `site_cb_plan_history_public_version_index` (`public_version`),
+  KEY `site_cb_plan_history_site_id_plan_id_index` (`site_id`,`plan_id`),
+  KEY `site_cb_plan_history_site_id_price_code_start_at_index` (`site_id`,`price_code`,`start_at`),
+  KEY `site_cb_plan_history_start_at_finish_at_index` (`start_at`,`finish_at`)
+) ENGINE=InnoDB AUTO_INCREMENT=2127 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='사이트 챗봇 이용 플랜 정보 로그';

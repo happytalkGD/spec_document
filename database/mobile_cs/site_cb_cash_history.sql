@@ -1,0 +1,21 @@
+CREATE TABLE `site_cb_cash_history` (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '챗봇 과금 내역 ID',
+  `site_id` bigint DEFAULT NULL COMMENT '사이트 ID',
+  `end_user_uuid` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '고객 식별 번호',
+  `out_api` tinyint DEFAULT NULL COMMENT '채널 타입 (0: 해피톡, 1: 네이버, 2: 카카오, 7: 인스타그램)',
+  `bot_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '봇 ID',
+  `bot_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '봇 이름',
+  `pay_type` tinyint NOT NULL DEFAULT '1' COMMENT '과금 타입 (0: 무료, 1: 선불, 2: 후불)',
+  `amount` int NOT NULL DEFAULT '0' COMMENT '결제 금액',
+  `sale_percent` int DEFAULT NULL COMMENT '할인 정보',
+  `history_content` char(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '사용내역',
+  `price_version` int DEFAULT NULL COMMENT '요금제 버전',
+  `price_code` char(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `comment` char(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '비고',
+  `used_at` datetime DEFAULT NULL COMMENT '사용일시',
+  `created_at` datetime DEFAULT NULL COMMENT '등록 일시',
+  PRIMARY KEY (`id`),
+  KEY `site_cb_cash_history_site_id_index` (`site_id`),
+  KEY `site_cb_cash_history_used_at_index` (`used_at`),
+  KEY `site_cb_cash_history_end_user_uuid_index` (`end_user_uuid`)
+) ENGINE=InnoDB AUTO_INCREMENT=8972284 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='사이트별 챗봇 과금 내역';

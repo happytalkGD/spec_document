@@ -1,0 +1,23 @@
+CREATE TABLE `cash_talk` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `site_id` bigint unsigned NOT NULL COMMENT '사이트 ID',
+  `talk_send_message_id` int NOT NULL COMMENT 'BIZTALK 발송 ID',
+  `profile_id` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL COMMENT '발신프로필 아이디 (예시) 카카오:  @abcd, 네이버톡톡: qWeR',
+  `type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL COMMENT '차감형태 1: 톡캐시(선불) 2: 톡캐시(후불)',
+  `talk_unit` int DEFAULT NULL COMMENT '메시지 단가',
+  `sms_unit` int DEFAULT NULL COMMENT '문자 단가',
+  `deducted` int DEFAULT NULL COMMENT '차감 금액',
+  `refund` int DEFAULT NULL COMMENT '재충전',
+  `cash` int DEFAULT NULL COMMENT '차감 - 재충전 = 실 차감 금액',
+  `content` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL COMMENT '내역',
+  `send_complate_date` datetime DEFAULT NULL COMMENT '메시지 발송 완료 일시',
+  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL DEFAULT 'W' COMMENT '주문상태(W:대기, S: 완료, F: 실패)',
+  `status_date` datetime NOT NULL COMMENT '주문상태 변경 일시',
+  `reg_date` datetime NOT NULL COMMENT '주문서 최초 발생 일시 (차감 일시)',
+  `refund_date` datetime DEFAULT NULL COMMENT '재충전 일시 (정산 일시)',
+  `fail_date` datetime DEFAULT NULL COMMENT '실패 일시',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UNI_SEND_MESSAGE_ID` (`talk_send_message_id`),
+  KEY `IDX_SEND_MESSAGE_ID` (`talk_send_message_id`),
+  KEY `cash_talk_site_id_status_status_date` (`site_id`,`status`,`status_date`)
+) ENGINE=InnoDB AUTO_INCREMENT=2506693 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='비즈톡 톡캐시 주문서';

@@ -1,0 +1,21 @@
+CREATE TABLE `chat_toss_contents` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `chat_list_id` char(30) NOT NULL DEFAULT '',
+  `socket_room_id` char(30) NOT NULL COMMENT '소켓방번호',
+  `from_id` int NOT NULL,
+  `to_id` int NOT NULL,
+  `type` char(1) NOT NULL DEFAULT 'C' COMMENT 'C채팅, M메모',
+  `user_type` char(1) NOT NULL DEFAULT 'H' COMMENT 'H상담원, B상담원봇, Q템플릿질문, A템플릿답변, 1택배타상담원. 2상품타상담원',
+  `contents` text COMMENT '채팅내용',
+  `contents_type` varchar(15) DEFAULT 'text' COMMENT '컨텐츠타입 image, text',
+  `status` char(2) NOT NULL DEFAULT '1' COMMENT 'STATE_USER_SENT = 1,    STATE_COUNTERPART_RECEIVED = 2,STATE_COUNTERPART_RECEIVED_NOTIFIED = 3, STATE_COUNTERPART_READ = 4, STATE_COUNTERPART_READ_NOTIFIED = 5, STATE_DELETED = 21',
+  `counterpart_status` char(2) NOT NULL DEFAULT '11' COMMENT 'STATE_COUNTERPART_SENT = 11, STATE_USER_RECEIVED = 12, STATE_USER_READ = 13, STATE_DELETED = 21',
+  `send_date` datetime DEFAULT NULL COMMENT '보낸 일시',
+  `receive_date` datetime DEFAULT NULL COMMENT '받은 일시',
+  `read_date` datetime DEFAULT NULL COMMENT '읽은 일시',
+  `fail_date` datetime DEFAULT NULL COMMENT 'out_api 전송실패 일시',
+  `msg_id` varchar(50) NOT NULL COMMENT 'msg_id',
+  `seq` int DEFAULT NULL,
+  `is_today_first_counsel` tinyint NOT NULL DEFAULT '0' COMMENT '당일 상담원 최초 상담여부',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9221170 DEFAULT CHARSET=utf8mb3;

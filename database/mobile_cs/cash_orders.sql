@@ -1,0 +1,22 @@
+CREATE TABLE `cash_orders` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `site_id` bigint unsigned NOT NULL COMMENT '사이트 번호',
+  `cash` bigint NOT NULL DEFAULT '0' COMMENT '톡캐시 충전금액',
+  `pay_price` int NOT NULL DEFAULT '0' COMMENT '실제 결제 금액(vat포함)',
+  `pay_method` varchar(20) NOT NULL DEFAULT '' COMMENT '결제 방법 (default: [C: 카드, B: 무통장, I: 인앱카페, AC: 등록카드, DB: 실시간이체], nicepay: [card: 신용카드, kakaopay: 카카오페이, naverpayCard: 네이버페이, samsungpayCard: 삼성페이 vbank: 가상계좌])',
+  `pg_name` varchar(10) DEFAULT NULL COMMENT 'PG사명(inicis, payletter, nicepay)',
+  `pay_extra` text COMMENT '결제 방법에 따른 추가 데이터',
+  `pg_id` varchar(50) DEFAULT NULL COMMENT 'PG측 결제 id(결제 성공 또는 실패시 값이 있음)',
+  `pg_result_code` char(8) DEFAULT NULL COMMENT 'PG측 결과 코드',
+  `pg_result_data` text COMMENT 'PG측 결과 정보',
+  `status` char(1) DEFAULT 'W' COMMENT '주문상태(W:대기(카드), P:확인중(무통장), C: 취소, S: 완료, F: 실패)',
+  `status_date` datetime DEFAULT NULL COMMENT '주문상태 변경 일시',
+  `reg_date` datetime DEFAULT NULL COMMENT '주문서 생성(W) 일시',
+  `cancel_date` datetime DEFAULT NULL COMMENT '결제 취소(C) 일시',
+  `success_date` datetime DEFAULT NULL COMMENT '결제 성공(S) 일시',
+  `fail_date` datetime DEFAULT NULL COMMENT '결제 실패(F) 일시',
+  `inapp_order_id` varchar(50) DEFAULT NULL COMMENT '인앱결제 주문번호',
+  PRIMARY KEY (`id`),
+  KEY `site_id` (`site_id`),
+  KEY `site_id_reg_date` (`site_id`,`reg_date`)
+) ENGINE=InnoDB AUTO_INCREMENT=40467 DEFAULT CHARSET=utf8mb3 COMMENT='톡캐시 주문서';

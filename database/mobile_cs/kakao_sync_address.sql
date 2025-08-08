@@ -1,0 +1,20 @@
+CREATE TABLE `kakao_sync_address` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '배송지 정보 번호',
+  `cky_id` bigint unsigned NOT NULL COMMENT '인증요청 번호',
+  `user_id` int unsigned NOT NULL COMMENT '사용자 ID',
+  `default` text,
+  `addr_id` text COMMENT '배송지 ID',
+  `name` text COMMENT '배송지명',
+  `is_default` text COMMENT '기본 배송지 여부',
+  `updated_at` text COMMENT '수정시각',
+  `type` text COMMENT '배송지 타입',
+  `base_address` text COMMENT '우편번호 검색시 채워지는 기본 주소',
+  `detail_address` text COMMENT '기본 주소에 추가하는 상세 주소',
+  `receiver_name` text COMMENT '수령인 이름',
+  `receiver_phone_number1` text COMMENT '수령인 연락처',
+  `receiver_phone_number2` text COMMENT '수령인 추가 연락처',
+  `zone_number` text COMMENT '신주소 우편번호',
+  `zip_code` text COMMENT '구주소 우편번호',
+  PRIMARY KEY (`id`),
+  KEY `cky` (`cky_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=38587 DEFAULT CHARSET=utf8mb3 COMMENT='카카오싱크 배송지 정보';

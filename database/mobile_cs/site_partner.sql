@@ -1,0 +1,22 @@
+CREATE TABLE `site_partner` (
+  `site_id` bigint NOT NULL,
+  `partner_id` int NOT NULL DEFAULT '1' COMMENT '파트너업체 아이디(1 : happytalk , 2 : cafe24)',
+  `mall_id` varchar(127) NOT NULL DEFAULT '' COMMENT '파트너 사의 쇼핑몰 관리자 아이디',
+  `access_token` text COMMENT '파트너 사의 API 통신 Access Token',
+  `refresh_token` text COMMENT '파트너 사의 API 통신 Token',
+  `expires_at` datetime DEFAULT NULL COMMENT '파트너 사의 Access Token 만료 시간',
+  `refresh_token_expires_at` datetime DEFAULT NULL,
+  `mall_persnor_agree` tinyint(1) NOT NULL DEFAULT '0' COMMENT '0 : 미동의 , 1 : 동의',
+  `client_id` varchar(50) DEFAULT NULL,
+  `client_secret` varchar(100) DEFAULT NULL,
+  `refresh_cron_rs` tinyint DEFAULT NULL,
+  `refresh_cron_reg_date` datetime DEFAULT NULL,
+  `reg_date` datetime DEFAULT NULL COMMENT '등록 일시',
+  `upd_date` datetime DEFAULT NULL,
+  `api_domain` varchar(200) DEFAULT NULL COMMENT 'API 호출용 도메인 : 있을 경우에는 해당 도메인을 사용',
+  `cancel_date` datetime DEFAULT NULL COMMENT '연동해제일자',
+  `status` char(1) NOT NULL DEFAULT 'Y' COMMENT '(연동: Y: 연동해지: N)',
+  PRIMARY KEY (`site_id`,`mall_id`),
+  KEY `reg_date` (`reg_date`),
+  KEY `expires_at` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;

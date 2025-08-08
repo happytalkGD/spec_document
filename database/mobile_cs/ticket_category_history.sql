@@ -1,0 +1,22 @@
+CREATE TABLE `ticket_category_history` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ticket_category_id` int NOT NULL COMMENT '티켓 분류 ID',
+  `site_id` bigint unsigned NOT NULL COMMENT '사이트 ID',
+  `action` enum('INSERT','UPDATE','DELETE') COLLATE utf8mb4_general_ci NOT NULL COMMENT '이력 유형',
+  `type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '변경 타입',
+  `message` text COLLATE utf8mb4_general_ci COMMENT '변경 메시지 (변경 사유 등)',
+  `system` tinyint(1) NOT NULL DEFAULT '1' COMMENT '시스템(0: 자동, 1: 수동)',
+  `reg_user_name` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '변경한 사용자 이름',
+  `new_name` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '변경 후 분류명',
+  `old_name` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '변경 전 분류명',
+  `new_color` varchar(25) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '변경 후 색상',
+  `old_color` varchar(25) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '변경 전 색상',
+  `new_sort_order` tinyint DEFAULT NULL COMMENT '변경 후 정렬 순서',
+  `old_sort_order` tinyint DEFAULT NULL COMMENT '변경 전 정렬 순서',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '기록 시각',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_ticket_category_id` (`ticket_category_id`) USING BTREE,
+  KEY `idx_site_id` (`site_id`) USING BTREE,
+  KEY `idx_created_at` (`created_at`) USING BTREE,
+  KEY `idx_type` (`type`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=437 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='티켓 분류 변경 이력';

@@ -1,0 +1,20 @@
+CREATE TABLE `stat_template` (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '로그번호',
+  `year` varchar(4) COLLATE utf8mb4_bin DEFAULT NULL COMMENT '년',
+  `month` varchar(2) COLLATE utf8mb4_bin DEFAULT NULL COMMENT '월',
+  `day` varchar(2) COLLATE utf8mb4_bin DEFAULT NULL COMMENT '일',
+  `template_id` int DEFAULT NULL COMMENT '템플릿 번호',
+  `site_id` bigint unsigned NOT NULL COMMENT '사이트 번호',
+  `type` varchar(1) COLLATE utf8mb4_bin NOT NULL COMMENT '1 개인, 2 공용(매니저등록)',
+  `owner_id` int NOT NULL COMMENT '소유자번호',
+  `order_num` int DEFAULT '1' COMMENT '노출 순서',
+  `action` varchar(30) COLLATE utf8mb4_bin NOT NULL COMMENT '실행',
+  `data` varchar(500) COLLATE utf8mb4_bin DEFAULT NULL COMMENT '데이터',
+  `reg_date` datetime DEFAULT NULL COMMENT '등록일',
+  PRIMARY KEY (`id`),
+  KEY `Index_site_id` (`site_id`),
+  KEY `Index_type` (`type`),
+  KEY `Index_owner_id` (`owner_id`),
+  KEY `Index_order_num` (`order_num`),
+  KEY `Index_template_id` (`template_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=234912 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin COMMENT='통계_템플릿';

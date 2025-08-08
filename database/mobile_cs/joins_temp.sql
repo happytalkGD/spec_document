@@ -1,0 +1,21 @@
+CREATE TABLE `joins_temp` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_type` varchar(2) DEFAULT NULL COMMENT '회사 타입',
+  `site_name` varchar(100) DEFAULT NULL COMMENT '회사 명',
+  `username` varchar(100) DEFAULT NULL COMMENT '아이디',
+  `password` varchar(255) DEFAULT NULL COMMENT '비밀번호',
+  `charge_person` varchar(1000) DEFAULT NULL COMMENT '관리자 이름',
+  `charge_phone` varchar(1000) DEFAULT NULL COMMENT '관리자 전화번호',
+  `charge_email` varchar(1000) DEFAULT NULL COMMENT '관리자 이메일',
+  `reg_ip` varchar(30) DEFAULT NULL COMMENT '가입 아이피',
+  `reg_date` datetime DEFAULT NULL COMMENT '가입 일',
+  `email_key` varchar(255) DEFAULT NULL COMMENT '이메일 인증 key',
+  `service_type` char(1) DEFAULT 'T' COMMENT '이용상품',
+  `url` varchar(255) DEFAULT NULL COMMENT '고객사 홈페이지',
+  `marketing` tinyint(1) DEFAULT '0' COMMENT '마케팅 동의여부(0:거부, 1:동의)',
+  `advertising` tinyint(1) DEFAULT NULL COMMENT '광고성 정보 수신 동의여부(0:거부, 1:동의)',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `site_name` (`site_name`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `email_key` (`email_key`)
+) ENGINE=InnoDB AUTO_INCREMENT=9531 DEFAULT CHARSET=utf8mb3 COMMENT='이메일 인증 전 데이타 저장';

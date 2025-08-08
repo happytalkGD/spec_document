@@ -1,0 +1,20 @@
+CREATE TABLE `kakao_sync_user` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '인증결과 번호',
+  `cky_id` bigint unsigned NOT NULL COMMENT '인증요청 번호',
+  `user_id` int unsigned NOT NULL COMMENT '사용자 ID',
+  `synched_at` text COMMENT '간편가입을 통해 로그인한 시각',
+  `connected_at` text COMMENT '서비스에 연결 완료된 시각',
+  `nickname` text COMMENT '닉네임',
+  `profile_image` text COMMENT '프로필 이미지 ',
+  `thumbnail_image` text COMMENT '썸네일 프로필 이미지 ',
+  `email` text COMMENT '카카오계정 대표 이메일',
+  `age_range` text COMMENT '연령대',
+  `birthday` text COMMENT '생일',
+  `birthday_type` text COMMENT '양력(SOLAR)/음력(LUNAR)',
+  `birthyear` text COMMENT '생년월일',
+  `gender` text COMMENT '성별',
+  `phone_number` text COMMENT '전화번호',
+  `ci` text COMMENT '암호화된 이용자 확인 값',
+  PRIMARY KEY (`id`),
+  KEY `cky` (`cky_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=91192 DEFAULT CHARSET=utf8mb3 COMMENT='카카오싱크 인증 요청 기록';

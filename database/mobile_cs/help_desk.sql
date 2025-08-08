@@ -1,0 +1,20 @@
+CREATE TABLE `help_desk` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '고유번호(자동)',
+  `users_id` int NOT NULL COMMENT '유저번호',
+  `site_id` bigint unsigned NOT NULL COMMENT 'site_id',
+  `reg_date` datetime NOT NULL COMMENT '등록일',
+  `modify_date` datetime NOT NULL COMMENT '수정일',
+  `subject` varchar(100) COLLATE utf8mb4_bin NOT NULL COMMENT '제목',
+  `contents` text COLLATE utf8mb4_bin COMMENT '내용',
+  `files_count` int NOT NULL DEFAULT '0' COMMENT '첨부파일 개수',
+  `hit` int NOT NULL DEFAULT '0' COMMENT '조회수',
+  `voted_count` int NOT NULL DEFAULT '0' COMMENT '추천수',
+  `blamed_count` int NOT NULL DEFAULT '0' COMMENT '신고수',
+  `ip` varchar(15) COLLATE utf8mb4_bin NOT NULL COMMENT '작성자 ip 주소',
+  `is_show` enum('Y','N') COLLATE utf8mb4_bin NOT NULL DEFAULT 'N' COMMENT '노출 여부',
+  `type` tinyint unsigned DEFAULT '0' COMMENT '노출 타입 - 0: 직접작성, 1: 외부링크 여부, 2: 초기 샘플데이터, 3: 사용자별로 Insert된 샘플데이터',
+  `sort_order` tinyint NOT NULL COMMENT '헬프데스크 노출 순서',
+  PRIMARY KEY (`id`),
+  KEY `hd_user_id` (`users_id`),
+  KEY `hd_siteid_isshow` (`site_id`,`is_show`)
+) ENGINE=InnoDB AUTO_INCREMENT=37010 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin COMMENT='헬프데스크 문서(글)';

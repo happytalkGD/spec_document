@@ -1,0 +1,22 @@
+CREATE TABLE `kolon_chat_info` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `happytalkSequence` char(30) NOT NULL DEFAULT '' COMMENT '해피톡 채팅방 ID',
+  `csNo` varchar(50) NOT NULL DEFAULT '' COMMENT '코오롱몰 고객번호',
+  `srTypeL` varchar(10) DEFAULT NULL COMMENT '상담대분류코드',
+  `srTypeM` varchar(10) DEFAULT NULL COMMENT '상담중분류코드',
+  `srTypeS` varchar(10) DEFAULT NULL COMMENT '상담소분류코드',
+  `claimYn` char(1) NOT NULL DEFAULT 'N' COMMENT '클레임 여부',
+  `srStatusC` char(2) NOT NULL DEFAULT '' COMMENT '상담 진행상태 (10:접수, 20:진행, 30:완료)',
+  `completeDate` int DEFAULT NULL COMMENT '상담 완료일자',
+  `owner` varchar(100) NOT NULL DEFAULT '' COMMENT '상담소유자',
+  `terminator` varchar(100) DEFAULT NULL COMMENT '상담종료자',
+  `brdC` char(2) DEFAULT NULL COMMENT '브랜드코드',
+  `srContent` text COMMENT '상담문의내용',
+  `respContent` text COMMENT '상담답변내용',
+  `rdat` int NOT NULL COMMENT '상담시작일자',
+  `remnNo` varchar(100) DEFAULT NULL COMMENT '등록자(상담사ID)',
+  `udat` int DEFAULT NULL COMMENT '변경일',
+  `momnNo` varchar(100) DEFAULT NULL COMMENT '변경자',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unq_idx_chatlistid` (`happytalkSequence`)
+) ENGINE=InnoDB AUTO_INCREMENT=1837037 DEFAULT CHARSET=utf8mb3 COMMENT='kolon 상담 방 정보';
